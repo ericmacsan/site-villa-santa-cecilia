@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Villa Santa Cecília</title>
+<meta name="description" content="Quatro casas para locação na Villa Santa Cecília, no Recreio dos Bandeirantes, Rio de Janeiro. Um refúgio entre a serra e o mar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<script src="som.js" defer></script>
+</head>
+<body>
+
+<header>
+  <nav aria-label="Principal">
+    <ul class="rotulo">
+      <li><a href="#casas">As casas</a></li>
+      <li><a href="#atmosfera">A atmosfera</a></li>
+    </ul>
+    <a class="emblema" href="#" aria-label="Villa Santa Cecília, início">
+      <img class="selo" src="logo/selo-branco.svg" alt="">
+      <img class="cor" src="logo/emblema-cor.svg" alt="">
+    </a>
+    <ul class="rotulo">
+      <li><a href="#experiencias">Experiências</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+  <button class="menu-btn rotulo" aria-label="Abrir menu">Menu</button>
+</header>
+
+<!-- HERO -->
+<section class="hero" aria-label="Apresentação">
+  <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="fotos/geral/hero-poster.jpg" aria-label="Passeio pelas quatro casas">
+    <source src="video/hero-hevc.mp4" type='video/mp4; codecs="hvc1"'>
+    <source src="video/hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero-texto">
+    <span class="rotulo">Recreio dos Bandeirantes · Rio de Janeiro</span>
+    <h1>Um refúgio<br>entre a serra<br class="so-celular"> e o mar.</h1>
+    <p class="sub">Quatro casas numa pequena villa à italiana, num canto do Rio onde o tempo desacelera.</p>
+    <a class="rotulo link-seta" href="#casas">Conhecer as casas</a>
+  </div>
+  <button class="rotulo pausa" type="button" aria-pressed="false">Pausar</button>
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto" aria-labelledby="t-manifesto">
+  <span class="rotulo">Villa Santa Cecília</span>
+  <h2 id="t-manifesto">O Rio em seus<br>encantos reservados.</h2>
+  <p>Atrás das casas, o silêncio das encostas. Na frente, a serra até onde os olhos tocam o horizonte. O ar fresco e úmido da mata entra pelas varandas logo cedo, e a praia fica a poucos minutos. A cidade continua perto, mas o dia aqui segue outro compasso.</p>
+</section>
+
+<!-- AS CASAS -->
+<section id="casas" aria-labelledby="t-casas">
+  <div class="cab-secao">
+    <div>
+      <span class="rotulo">As casas</span>
+      <h2 id="t-casas">Uma casa para<br>chamar de sua.</h2>
+    </div>
+    <p>Quatro casas para locação, cada uma com seu caráter, todas definidas pela qualidade: suítes amplas, piscina, jardim e varandas para a serra.</p>
+  </div>
+
+  <div class="casas">
+
+    <!-- 1 · MONTERIGGIONI -->
+    <article class="casa">
+      <div class="galeria">
+        <div class="trilho" tabindex="0" aria-label="Fotos da Villa Monteriggioni">
+          <img src="fotos/monteriggioni/01-jardim.jpg" alt="Mesa no jardim com a serra ao fundo" loading="lazy">
+          <img src="fotos/monteriggioni/02-piscina.jpg" alt="Piscina e deck entre o verde" loading="lazy">
+          <img src="fotos/monteriggioni/03-sala.jpg" alt="Sala de estar" loading="lazy">
+          <img src="fotos/monteriggioni/04-suite.jpg" alt="Suíte com papel de parede claro" loading="lazy">
+        </div>
+        <div class="controles"><button aria-label="Foto anterior">←</button><span class="contador">01 / 04</span><button aria-label="Próxima foto">→</button></div>
+      </div>
+      <h3>Villa Monteriggioni</h3>
+      <span class="rotulo onde">Quintas do Pontal</span>
+      <p class="desc">Varandas de frente para a serra, um escritório reservado para a leitura e os momentos criativos, piscina com deck entre o verde.</p>
+      <div class="ficha rotulo"><span>4 suítes</span><span>Escritório</span><span>Piscina</span></div>
+      <a class="rotulo link-seta" href="casa-monteriggioni.html">Conhecer a casa</a>
+    </article>
+
+    <!-- 2 · PIENZA -->
+    <article class="casa">
+      <div class="galeria">
+        <div class="trilho" tabindex="0" aria-label="Fotos da Villa Pienza">
+          <img src="fotos/pienza/01-varanda.jpg" alt="Varanda envidraçada com sofás" loading="lazy">
+          <img src="fotos/pienza/02-piscina.jpg" alt="Piscina e jardim" loading="lazy">
+          <img src="fotos/pienza/03-sala.jpg" alt="Sala de estar" loading="lazy">
+          <img src="fotos/pienza/04-suite.jpg" alt="Suíte com cabeceira estofada" loading="lazy">
+        </div>
+        <div class="controles"><button aria-label="Foto anterior">←</button><span class="contador">01 / 04</span><button aria-label="Próxima foto">→</button></div>
+      </div>
+      <h3>Villa Pienza</h3>
+      <span class="rotulo onde">Quintas do Pontal</span>
+      <p class="desc">Uma casa dentro da mata, com varanda envidraçada para o café da manhã, salas de TV independentes e piscina.</p>
+      <div class="ficha rotulo"><span>4 suítes</span><span>Salas de TV</span><span>Piscina</span></div>
+      <a class="rotulo link-seta" href="casa-pienza.html">Conhecer a casa</a>
+    </article>
+
+    <!-- 3 · CORTONA -->
+    <article class="casa">
+      <div class="galeria">
+        <div class="trilho" tabindex="0" aria-label="Fotos da Villa Cortona">
+          <img src="fotos/cortona/01-jardim.jpg" alt="Jardim com mesa e bancos" loading="lazy">
+          <img src="fotos/cortona/02-sala.jpg" alt="Salas de estar e jantar integradas" loading="lazy">
+          <img src="fotos/cortona/03-suite.jpg" alt="Suíte" loading="lazy">
+          <img src="fotos/cortona/04-piscina.jpg" alt="Piscina ao pôr do sol" loading="lazy">
+        </div>
+        <div class="controles"><button aria-label="Foto anterior">←</button><span class="contador">01 / 04</span><button aria-label="Próxima foto">→</button></div>
+      </div>
+      <h3>Villa Cortona</h3>
+      <span class="rotulo onde">Quintas do Pontal</span>
+      <p class="desc">Jardim com mesa longa para jantares à luz da lua, adega integrada e suítes de ambiente delicado.</p>
+      <div class="ficha rotulo"><span>4 suítes</span><span>Adega</span><span>Área gourmet</span></div>
+      <a class="rotulo link-seta" href="casa-cortona.html">Conhecer a casa</a>
+    </article>
+
+    <!-- 4 · MONTALCINO -->
+    <article class="casa">
+      <div class="galeria">
+        <div class="trilho" tabindex="0" aria-label="Fotos da Villa Montalcino">
+          <img src="fotos/montalcino/01-gourmet.jpg" alt="Área gourmet sob pérgola" loading="lazy">
+          <img src="fotos/montalcino/02-piscina.jpg" alt="Casa, piscina e jardim" loading="lazy">
+          <img src="fotos/montalcino/03-sala.jpg" alt="Sala de estar" loading="lazy">
+          <img src="fotos/montalcino/04-suite.jpg" alt="Suíte com vista" loading="lazy">
+        </div>
+        <div class="controles"><button aria-label="Foto anterior">←</button><span class="contador">01 / 04</span><button aria-label="Próxima foto">→</button></div>
+      </div>
+      <h3>Villa Montalcino</h3>
+      <span class="rotulo onde">Quintas do Pontal</span>
+      <p class="desc">Cozinha grande, área gourmet sob o pergolado e varandas com rede para a serra. Feita para receber a família e os amigos.</p>
+      <div class="ficha rotulo"><span>4 suítes</span><span>Área gourmet</span><span>Cozinha grande</span></div>
+      <a class="rotulo link-seta" href="casa-montalcino.html">Conhecer a casa</a>
+    </article>
+
+  </div>
+</section>
+
+<!-- A ATMOSFERA -->
+<section id="atmosfera" class="cuidado" aria-labelledby="t-cuidado">
+  <div class="texto">
+    <span class="rotulo">Luxo discreto</span>
+    <h2 id="t-cuidado">Afeto em<br>cada detalhe.</h2>
+    <p>A rede armada na varanda, flores na mesa, a luz baixa nas suítes. Cada casa tem um ambiente delicado e com intenção, que combina o design rústico da villa italiana com conforto absoluto. Uma equipe cuida da rotina e da manutenção, e a casa fica sempre pronta para viver.</p>
+    <a class="rotulo link-seta" href="https://wa.me/5521986041707" target="_blank" rel="noopener">Falar com a gente</a>
+  </div>
+  <div class="foto"><img src="fotos/geral/cuidado-varanda.jpg" alt="Varanda com rede e sofá, Villa Monteriggioni" loading="lazy"></div>
+</section>
+
+<!-- O CONDOMÍNIO (pilares) -->
+<section id="condominio" class="pilares" aria-label="O condomínio">
+  <div class="pilar">
+    <span class="rotulo">Natureza</span>
+    <h4>Entre a serra e o mar</h4>
+    <p>Mata Atlântica nas encostas e as praias do Recreio a poucos minutos.</p>
+  </div>
+  <div class="pilar">
+    <span class="rotulo">Clube</span>
+    <h4>Tênis, academia, spa</h4>
+    <p>Academia, piscina, spa, quadras de tênis, quadra poliesportiva e minimercado.</p>
+  </div>
+  <div class="pilar">
+    <span class="rotulo">Tranquilidade</span>
+    <h4>Segurança dia e noite</h4>
+    <p>Condomínio fechado, com segurança 24 horas integrada ao sistema policial.</p>
+  </div>
+  <div class="pilar">
+    <span class="rotulo">Serviço</span>
+    <h4>Um lugar pronto para viver</h4>
+    <p>Equipe para a rotina e a manutenção da casa. Sob consulta, chef, massagem e motorista.</p>
+  </div>
+</section>
+
+<!-- EXPERIÊNCIAS (o entorno) -->
+<section id="experiencias" class="experiencias" aria-labelledby="t-exp">
+  <span class="rotulo rotulo-linha">Experiências</span>
+  <h2 id="t-exp">Uma imersão<br>na natureza carioca</h2>
+  <ul class="exp-lista">
+    <li class="exp">
+      <div class="foto"><img src="fotos/experiencias/praia-do-secreto.jpg" alt="Piscinas naturais entre as pedras da Praia do Secreto" loading="lazy"></div>
+      <span class="rotulo">Praia</span>
+      <h3>Praia do Secreto</h3>
+      <p>Piscinas naturais entre as pedras, no costão que liga a Prainha a Grumari. Com o mar calmo, a água fica parada e transparente.</p>
+    </li>
+    <li class="exp">
+      <div class="foto"><img src="fotos/experiencias/sitio-burle-marx.jpg" alt="Lago com vitórias-régias no Sítio Roberto Burle Marx" loading="lazy"></div>
+      <span class="rotulo">Paisagismo</span>
+      <h3>Sítio Burle Marx</h3>
+      <p>Uma experiência botânica na antiga casa de Roberto Burle Marx, em Barra de Guaratiba: jardins, lagos e uma das maiores coleções de plantas tropicais do mundo. Patrimônio Mundial da Unesco.</p>
+    </li>
+    <li class="exp">
+      <div class="foto"><img src="fotos/experiencias/prainha.jpg" alt="Enseada da Prainha cercada de mata" loading="lazy"></div>
+      <span class="rotulo">Praia</span>
+      <h3>Prainha</h3>
+      <p>Uma enseada cercada de Mata Atlântica, dentro de um parque natural. Ondas para o surfe, areia clara e a mata em volta.</p>
+    </li>
+  </ul>
+  <h3 class="tit-atividades">Experiências para todos os gostos</h3>
+  <ul class="atividades">
+    <li><h3>Meditação</h3><p>No deck ou na varanda, com o som da mata ao amanhecer.</p></li>
+    <li><h3>Trilhas</h3><p>Caminhos de Mata Atlântica nas encostas da Prainha e de Grumari.</p></li>
+    <li><h3>Caminhadas e corridas</h3><p>Pela orla do Pontal, com a pedra no horizonte.</p></li>
+    <li><h3>Bike</h3><p>Circuitos pela orla do Recreio e pela estrada até Grumari.</p></li>
+    <li><h3>Surfe e praia</h3><p>Prainha, Pontal, Grumari e as piscinas naturais do Secreto.</p></li>
+    <li><h3>Tênis e academia</h3><p>No clube do condomínio, a poucos passos de casa.</p></li>
+  </ul>
+</section>
+
+<!-- CONVITE -->
+<section class="convite" aria-labelledby="t-convite">
+  <img class="pintura" src="fotos/geral/pintura-keller-1864-2400.jpg" srcset="fotos/geral/pintura-keller-1864-1200.jpg 1200w, fotos/geral/pintura-keller-1864-2400.jpg 2400w" sizes="100vw" alt="Pintura de uma praia de pedras e areia clara sob uma grande árvore, com palmeiras, a baía e as montanhas do Rio ao fundo" loading="lazy">
+  <small class="credito">Ferdinand Keller, <i>Küstenlandschaft bei Rio de Janeiro</i>, 1864 · Staatliche Kunsthalle Karlsruhe (domínio público)</small>
+  <div>
+    <span class="rotulo">Locação</span>
+    <h2 id="t-convite">Tranquilidade<br>restauradora.</h2>
+  </div>
+  <div>
+    <p>Para conhecer as casas, ver datas e valores, fale com a gente.</p>
+    <a class="tel" href="https://wa.me/5521986041707" target="_blank" rel="noopener">(21) 98604-1707</a>
+    <a class="rotulo link-seta" href="https://wa.me/5521986041707" target="_blank" rel="noopener">Conversar no WhatsApp</a>
+  </div>
+</section>
+
+<footer id="contato">
+  <a class="rodape-logo" href="#" aria-label="Villa Santa Cecília, início"><img src="logo/logo-compacto.svg" alt="Villa Santa Cecília · Rio de Janeiro"></a>
+  <div class="rodape-meio">
+  <ul class="rotulo">
+    <li><a href="#casas">As casas</a></li>
+    <li><a href="#atmosfera">A atmosfera</a></li>
+    <li><a href="#experiencias">Experiências</a></li>
+    <li><a href="https://wa.me/5521986041707" target="_blank" rel="noopener">WhatsApp (21) 98604-1707</a></li>
+  </ul>
+  <span class="rotulo assina">Casas para locação</span>
+  </div>
+  <img class="rodape-chave" src="logo/chave-para-o-mundo.svg" alt="Chaves para o mundo">
+</footer>
+
+<script>
+  (function () {
+    var v = document.querySelector('.hero-video'), b = document.querySelector('.pausa');
+    if (!v) return;
+    if (window.matchMedia('(max-aspect-ratio: 1/1)').matches) { v.poster = 'fotos/geral/hero-poster-vertical.jpg'; var fs = v.querySelectorAll('source'); fs[0].src = 'video/hero-vertical-hevc.mp4'; fs[1].src = 'video/hero-vertical.mp4'; v.load(); }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+    b.addEventListener('click', function () {
+      if (v.paused) { v.play(); b.textContent = 'Pausar'; b.setAttribute('aria-pressed', 'false'); }
+      else { v.pause(); b.textContent = 'Continuar'; b.setAttribute('aria-pressed', 'true'); }
+    });
+  })();
+  document.querySelectorAll('.galeria').forEach(function (g) {
+    var trilho = g.querySelector('.trilho');
+    var botoes = g.querySelectorAll('.controles button');
+    var contador = g.querySelector('.contador');
+    var total = trilho.children.length;
+    function atual() { return Math.round(trilho.scrollLeft / trilho.clientWidth); }
+    function ir(i) { trilho.scrollTo({ left: ((i + total) % total) * trilho.clientWidth, behavior: 'smooth' }); }
+    botoes[0].addEventListener('click', function () { ir(atual() - 1); });
+    botoes[1].addEventListener('click', function () { ir(atual() + 1); });
+    trilho.addEventListener('scroll', function () {
+      contador.textContent = String(atual() + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+    }, { passive: true });
+  });
+</script>
+</body>
+</html>

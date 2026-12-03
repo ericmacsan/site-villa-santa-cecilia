@@ -1,0 +1,9 @@
+{
+  "name": "site-villa-santa-cecilia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site da Villa Santa Cecília (home e as quatro casas). HTML estático.",
+  "scripts": {
+    "build": "rm -rf dist && mkdir -p dist && cp -R *.html estilo.css som.js textura-relevo.svg logo fotos video audio dist/"
+  }
+}
