@@ -411,3 +411,4 @@ body.menu-aberto .menu-painel{opacity:1;visibility:visible}
   .exp{flex:0 0 84%}
 }
 @media (hover:none){.seta{display:none}}
+.exp p strong{font-weight:400;color:var(--tinta)}
