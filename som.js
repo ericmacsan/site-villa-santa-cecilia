@@ -87,9 +87,34 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') abrir(false); });
   }
 
+  // passeios em carrossel: as setas andam um card por vez e somem nas pontas
+  document.querySelectorAll('.carrossel').forEach(function (car) {
+    var lista = car.querySelector('.exp-lista'), ant = car.querySelector('.seta-ant'), prox = car.querySelector('.seta-prox');
+    if (!lista || !ant || !prox) return;
+    var passo = function () {
+      var li = lista.children[0], gap = parseFloat(getComputedStyle(lista).columnGap) || 0;
+      return li ? li.getBoundingClientRect().width + gap : lista.clientWidth;
+    };
+    var pontas = function () {
+      ant.disabled = lista.scrollLeft < 4;
+      prox.disabled = lista.scrollLeft + lista.clientWidth > lista.scrollWidth - 4;
+    };
+    var alvo = null, parou;   // cliques seguidos somam: cada um anda mais um card, mesmo com a rolagem ainda em curso
+    var andar = function (dir) {
+      var max = lista.scrollWidth - lista.clientWidth, base = alvo === null ? lista.scrollLeft : alvo, p = passo();
+      alvo = Math.max(0, Math.min(max, Math.round(base / p + dir) * p));
+      lista.scrollTo({ left: alvo, behavior: 'smooth' });
+    };
+    ant.addEventListener('click', function () { andar(-1); });
+    prox.addEventListener('click', function () { andar(1); });
+    lista.addEventListener('scroll', function () { pontas(); clearTimeout(parou); parou = setTimeout(function () { alvo = null; }, 200); }, { passive: true });
+    window.addEventListener('resize', pontas);
+    pontas();
+  });
+
   // entrada suave das seções
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  var els = document.querySelectorAll('section:not(.hero) h2, .manifesto p, .casa, .exp, .atividades li, .pilar, .dif, .int-ext article, .entorno-lista li, .outras a, .tit-atividades');
+  var els = document.querySelectorAll('section:not(.hero) h2, .manifesto p, .casa, .carrossel, .atividades li, .pilar, .dif, .int-ext article, .outras a, .tit-atividades');
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -8% 0px' });

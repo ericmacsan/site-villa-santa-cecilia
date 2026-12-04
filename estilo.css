@@ -96,8 +96,6 @@
   .experiencias .rotulo-linha{display:flex;align-items:center;gap:22px;color:var(--mar)}
   .experiencias .rotulo-linha::before{content:"";width:clamp(80px,14vw,280px);height:1px;background:currentColor;opacity:.7}
   .experiencias h2{font-style:italic;text-transform:none;letter-spacing:-.01em;line-height:1;font-size:clamp(52px,3.75vw + 38px,120px);margin:22px 0 clamp(40px,5vw,64px)}
-  .exp-lista{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,32px);list-style:none}
-  .exp{min-width:0}
   .exp .foto{aspect-ratio:16/9;overflow:hidden;background:var(--creme-2)}
   .exp img{transition:transform 1.2s cubic-bezier(.2,.6,.2,1)}
   .exp:hover img{transform:scale(1.03)}
@@ -138,9 +136,6 @@
     .pilares{grid-template-columns:1fr}
     .pilar{border-right:0;border-bottom:1px solid var(--linha)}
     .pilar:last-child{border-bottom:0}
-    .exp-lista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(-1 * var(--gutter));padding-right:var(--gutter);scrollbar-width:none}
-    .exp-lista::-webkit-scrollbar{display:none}
-    .exp{flex:0 0 84%;scroll-snap-align:start}
     footer{grid-template-columns:1fr 1fr;grid-template-areas:"logo chave" "meio meio";gap:36px 24px;padding:44px var(--gutter) 104px}
     footer .rodape-logo{grid-area:logo}
     footer .rodape-logo img{width:104px}
@@ -389,18 +384,30 @@ body.menu-aberto .menu-painel{opacity:1;visibility:visible}
 .menu-mais{list-style:none;display:flex;flex-direction:column;gap:18px;margin-top:34px}
 @media (min-width:761px){.menu-painel{display:none}}
 
-/* passeios de carro com o tempo saindo de casa (2026-12-04) */
-.roteiros{list-style:none;border-top:1px solid var(--linha)}
-.roteiros li{display:grid;grid-template-columns:140px minmax(220px,1fr) 1.4fr;gap:clamp(16px,3vw,48px);align-items:baseline;padding:26px 0 28px;border-bottom:1px solid var(--linha)}
-.roteiros .tempo{display:flex;flex-direction:column;gap:6px;font-family:var(--sans);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mar)}
-.roteiros .tempo b{font-family:var(--serif);font-weight:400;font-size:clamp(30px,1vw + 24px,42px);line-height:.9;letter-spacing:-.03em;color:var(--tinta)}
-.roteiros .rotulo{display:block;color:var(--mar);margin-bottom:10px}
-.roteiros h4{font-family:var(--serif);font-weight:400;text-transform:none;letter-spacing:-.01em;font-size:clamp(26px,.7vw + 21px,36px);line-height:1.05}
-.roteiros p{color:var(--tinta-2);font-size:15px;max-width:520px}
-.nota-tempos{margin-top:16px;font-size:13px;color:var(--tinta-2)}
-.entorno-lista .tempo-carro{display:block;color:var(--mar);margin-top:20px}
-.entorno-lista .tempo-carro + h3{margin-top:10px}
+/* passeios em carrossel, com setas (2026-12-04): uma linha só, três por vez no computador */
+.carrossel{position:relative;container-type:inline-size;--vao:clamp(16px,2vw,32px);--por-vez:3.25}
+.exp-lista{display:flex;gap:var(--vao);list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  scrollbar-width:none;overscroll-behavior-x:contain}
+.exp-lista::-webkit-scrollbar{display:none}
+.exp{flex:0 0 calc((100% - (var(--por-vez) - 1) * var(--vao)) / var(--por-vez));min-width:0;scroll-snap-align:start}
+.entorno .exp h3{font-size:clamp(28px,.8vw + 22px,40px)}
+.seta{position:absolute;z-index:2;top:calc((100cqw - (var(--por-vez) - 1) * var(--vao)) / var(--por-vez) * 9 / 32);
+  width:58px;height:58px;margin-top:-29px;border-radius:50%;border:1px solid var(--linha);background:rgba(245,240,232,.94);
+  color:var(--tinta);display:grid;place-items:center;cursor:pointer;opacity:0;
+  transition:opacity .35s,transform .35s,background .3s;box-shadow:0 6px 24px rgba(31,28,24,.14)}
+.seta svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.seta-ant{left:18px}.seta-ant svg{transform:scaleX(-1)}
+.seta-prox{right:18px}
+.carrossel:hover .seta,.seta:focus-visible{opacity:1}
+.seta:hover{background:var(--creme,#f5f0e8);transform:scale(1.06)}
+.carrossel .seta[disabled]{opacity:0;pointer-events:none}
+.nota-tempos{margin-top:18px;font-size:13px;color:var(--tinta-2)}
+.credito-fotos{display:block;margin-top:6px;font-size:11px;line-height:1.6;color:var(--tinta-2);opacity:.75}
+.credito-fotos a{text-decoration:underline;text-underline-offset:2px}
+@media (max-width:1100px){.carrossel{--por-vez:2.2}}
 @media (max-width:760px){
-  .roteiros li{grid-template-columns:1fr;gap:10px}
-  .roteiros .tempo{flex-direction:row;align-items:baseline;gap:10px}
+  .carrossel{margin-right:calc(-1 * var(--gutter))}
+  .exp-lista{padding-right:var(--gutter);scroll-padding-left:0}
+  .exp{flex:0 0 84%}
 }
+@media (hover:none){.seta{display:none}}
