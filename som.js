@@ -54,9 +54,37 @@
 
   // cabeçalho: selo branco na abertura; ao rolar, faixa creme com menu e brasão em cores
   var cab = document.querySelector('header');
-  if (cab) {
-    var rolar = function () { cab.classList.toggle('rolado', window.scrollY > 40); };
-    window.addEventListener('scroll', rolar, { passive: true }); rolar();
+  var rolar = function () { if (cab && !document.body.classList.contains('menu-aberto')) cab.classList.toggle('rolado', window.scrollY > 40); };
+  if (cab) { window.addEventListener('scroll', rolar, { passive: true }); rolar(); }
+
+  // menu do celular (2026-12-04): as quatro casas, para ir direto a uma delas, e os atalhos de contato
+  var btnMenu = document.querySelector('.menu-btn');
+  if (cab && btnMenu) {
+    var naHome = !!document.getElementById('casas'), raiz = naHome ? '' : 'index.html';
+    var CASAS = [['Villa Monteriggioni', 'casa-monteriggioni.html'], ['Villa Pienza', 'casa-pienza.html'],
+                 ['Villa Cortona', 'casa-cortona.html'], ['Villa Montalcino', 'casa-montalcino.html']];
+    var aqui = location.pathname.split('/').pop().replace(/\.html$/, '');
+    var painel = document.createElement('div');
+    painel.className = 'menu-painel'; painel.id = 'menu-painel';
+    painel.innerHTML = '<span class="rotulo">As casas</span><ul class="menu-casas">' +
+      CASAS.map(function (c) { return '<li><a href="' + c[1] + '"' + (c[1].replace('.html', '') === aqui ? ' aria-current="page"' : '') + '>' + c[0] + '</a></li>'; }).join('') +
+      '</ul><ul class="rotulo menu-mais">' +
+      '<li><a href="' + raiz + '#experiencias">Experiências</a></li>' +
+      '<li><a href="' + raiz + '#contato">Contato</a></li>' +
+      '<li><a href="https://wa.me/5521986041707" target="_blank" rel="noopener">WhatsApp (21) 98604-1707</a></li>' +
+      '<li><a href="https://www.instagram.com/villasantaceciliarj/" target="_blank" rel="noopener">Instagram</a></li></ul>';
+    document.body.appendChild(painel);
+    btnMenu.setAttribute('aria-controls', 'menu-painel'); btnMenu.setAttribute('aria-expanded', 'false');
+    var abrir = function (sim) {
+      document.body.classList.toggle('menu-aberto', sim);
+      btnMenu.setAttribute('aria-expanded', String(sim));
+      btnMenu.setAttribute('aria-label', sim ? 'Fechar menu' : 'Abrir menu');
+      btnMenu.textContent = sim ? 'Fechar' : 'Menu';
+      if (sim) cab.classList.add('rolado'); else rolar();
+    };
+    btnMenu.addEventListener('click', function () { abrir(!document.body.classList.contains('menu-aberto')); });
+    painel.addEventListener('click', function (e) { if (e.target.closest('a')) abrir(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') abrir(false); });
   }
 
   // entrada suave das seções
