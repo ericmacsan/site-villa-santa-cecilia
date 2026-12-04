@@ -401,9 +401,6 @@ body.menu-aberto .menu-painel{opacity:1;visibility:visible}
 .carrossel:hover .seta,.seta:focus-visible{opacity:1}
 .seta:hover{background:var(--creme,#f5f0e8);transform:scale(1.06)}
 .carrossel .seta[disabled]{opacity:0;pointer-events:none}
-.nota-tempos{margin-top:18px;font-size:13px;color:var(--tinta-2)}
-.credito-fotos{display:block;margin-top:6px;font-size:11px;line-height:1.6;color:var(--tinta-2);opacity:.75}
-.credito-fotos a{text-decoration:underline;text-underline-offset:2px}
 @media (max-width:1100px){.carrossel{--por-vez:2.2}}
 @media (max-width:760px){
   .carrossel{margin-right:calc(-1 * var(--gutter))}
